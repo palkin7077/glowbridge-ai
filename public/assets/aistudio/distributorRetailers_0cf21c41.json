@@ -1,0 +1,93 @@
+[
+  {
+    "partner_id": "DR001",
+    "name": "Boots UK",
+    "type": "MAJOR_RETAILER",
+    "description": "UK pharmacy-led health and beauty retailer. Beauty buyers use RangeMe to source new products.",
+    "product_fit": null,
+    "price_positioning": null,
+    "typical_requirements": "Create a free RangeMe profile and submit products there. Boots states it is under no obligation to review submissions or keep them confidential.",
+    "contact_route": "https://www.boots-uk.com/suppliers/goods-for-resale/ (RangeMe submission)",
+    "source_url": "https://www.boots-uk.com/suppliers/goods-for-resale/",
+    "data_status": "VERIFIED",
+    "status_note": null,
+    "additional_source_urls": [
+      "https://www.boots-uk.com/newsroom/news/boots-partners-with-rangeme-to-strengthen-its-range-of-new-and-diverse-brands"
+    ]
+  },
+  {
+    "partner_id": "DR002",
+    "name": "Superdrug",
+    "type": "MAJOR_RETAILER",
+    "description": "UK health and beauty retailer (A.S. Watson group). Runs an online Marketplace for third-party sellers and has run Open House pitch events for new brands.",
+    "product_fit": null,
+    "price_positioning": null,
+    "typical_requirements": "Marketplace: contact the published marketplace address to apply. Online launch packages are listed on its site at roughly GBP 30k (Silver) and GBP 45k (Gold); confirm current terms with the buyer.",
+    "contact_route": "marketplace@uk.aswatson.com (published on Superdrug Marketplace sellers page)",
+    "source_url": "https://www.superdrug.com/marketplace/sellers",
+    "data_status": "PENDING_VERIFICATION",
+    "status_note": "Marketplace route is current. Open House pitch events found are from 2020 or earlier; check whether one is open now.",
+    "additional_source_urls": [
+      "https://www.superdrug.com/assets/new-online-launches",
+      "https://uk.fashionnetwork.com/news/Superdrug-goes-in-search-of-the-UK-s-next-biggest-brands,1253535.html"
+    ]
+  },
+  {
+    "partner_id": "DR003",
+    "name": "Holland & Barrett",
+    "type": "MAJOR_RETAILER",
+    "description": "UK health and wellness retailer. New suppliers register, upload brand and product details, then buyers review. Uses the Product Guru platform to review new products.",
+    "product_fit": null,
+    "price_positioning": null,
+    "typical_requirements": "Register as a supplier and upload brand and product details; buyer review follows.",
+    "contact_route": "https://www.hollandandbarrett.com/info/supplying-holland-and-barrett/",
+    "source_url": "https://www.hollandandbarrett.com/info/supplying-holland-and-barrett/",
+    "data_status": "VERIFIED",
+    "status_note": null,
+    "additional_source_urls": [
+      "https://help.hollandandbarrett.com/hc/en-gb/articles/14907446047762-Supplying-Holland-Barrett"
+    ]
+  },
+  {
+    "partner_id": "DR004",
+    "name": "Faire (wholesale marketplace for independent retailers)",
+    "type": "WHOLESALE_MARKETPLACE",
+    "description": "Online wholesale marketplace where UK natural and indie skincare brands list products for independent shops. Retailers see 60-day payment terms and free returns on opening orders.",
+    "product_fit": null,
+    "price_positioning": null,
+    "typical_requirements": null,
+    "contact_route": "Brand sign-up via Faire (brand-side requirements and fees not confirmed)",
+    "source_url": "https://faire.com/en-gb/brand/b_bmt9yjrpfu",
+    "data_status": "PENDING_VERIFICATION",
+    "status_note": null,
+    "additional_source_urls": []
+  },
+  {
+    "partner_id": "DR005",
+    "name": "UK distributors (not yet identified)",
+    "type": "DISTRIBUTOR",
+    "description": null,
+    "product_fit": null,
+    "price_positioning": null,
+    "typical_requirements": null,
+    "contact_route": null,
+    "source_url": null,
+    "data_status": "NOT_COLLECTED",
+    "status_note": "Searches did not return a verifiable UK beauty distributor. Needs further research (trade bodies, trade shows, UK Cosmetics Responsible Person services).",
+    "additional_source_urls": []
+  },
+  {
+    "partner_id": "DR006",
+    "name": "UK independent retailers (named shops not yet identified)",
+    "type": "INDIE_RETAILER",
+    "description": null,
+    "product_fit": null,
+    "price_positioning": null,
+    "typical_requirements": null,
+    "contact_route": null,
+    "source_url": null,
+    "data_status": "NOT_COLLECTED",
+    "status_note": "Faire (DR004) is the verified route to independents; named indie shops still to be researched.",
+    "additional_source_urls": []
+  }
+]

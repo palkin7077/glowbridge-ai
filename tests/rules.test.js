@@ -53,10 +53,13 @@ test('derivePartnerFit derives fit from product, benchmarks, and partner status'
   const distPlaceholder = data.distributorRetailers.find((p) => p.partner_id === 'DR005');
 
   const fit1 = derivePartnerFit(mg001, boots, data.competitors, data.testCases);
-  assert.equal(fit1.status, 'STRONG');
+  assert.equal(fit1.status, 'MODERATE');
   assert.match(fit1.summary, /£15\.00/);
 
-  const fit4 = derivePartnerFit(mg004, boots, data.competitors, data.testCases);
+  const bootsWithPos = { ...boots, price_positioning: 'Observed £6.10–£28.00' };
+  assert.equal(derivePartnerFit(mg001, bootsWithPos, data.competitors, data.testCases).status, 'STRONG');
+
+  const fit4 = derivePartnerFit(mg004, bootsWithPos, data.competitors, data.testCases);
   assert.equal(fit4.status, 'CHALLENGE');
   assert.match(fit4.summary, /restricted-ingredient QA test cases/i);
 

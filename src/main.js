@@ -164,20 +164,27 @@ function renderPartners(){
  $('#drCards').innerHTML=list.length?list.map(r=>{
   const fit=derivePartnerFit(p,r,CMP,TC);
   const url=safeUrl(r.source_url);
+  const extraUrls=(Array.isArray(r.additional_source_urls)?r.additional_source_urls:[]).map(safeUrl).filter(Boolean);
+  const srcLinks=[];
+  if(url)srcLinks.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(r.source_url)}</a>`);
+  extraUrls.forEach((u,i)=>srcLinks.push(`<a href="${esc(u)}" target="_blank" rel="noopener">Additional source${extraUrls.length>1?' '+(i+1):''}</a>`));
   const warn=r.data_status==='PENDING_VERIFICATION'?'<div class="dr-warn">Unverified details: confirm fees, margins, minimum orders and contact route before relying on this partner record.</div>':r.data_status==='NOT_COLLECTED'?'<div class="dr-warn">Placeholder row: named partner details have not been collected yet.</div>':'';
   return `<div class="card">
-   <div class="row" style="justify-content:space-between;align-items:flex-start">
+   <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap">
     <div><h3 style="margin:0">${esc(r.name)}</h3><span class="tag">${esc(TYPE_LBL[r.type]||r.type)}</span></div>
-    ${badge(r.data_status)}
+    <div style="text-align:right;max-width:55%">
+     ${badge(r.data_status)}
+     ${r.status_note?`<p class="small mute" style="margin:4px 0 0">${esc(r.status_note)}</p>`:''}
+    </div>
    </div>
    ${warn}
-   <p class="small" style="margin:10px 0">${esc(r.description)}</p>
+   <p class="small" style="margin:10px 0">${r.description?esc(r.description):'<span class="mute">Not collected (null)</span>'}</p>
    <dl class="facts small">
     <dt>Derived fit</dt><dd><b>${esc(fit.label)}:</b> ${esc(fit.summary)}</dd>
     <dt>Price positioning</dt><dd>${valOrGap(r.price_positioning)}</dd>
     <dt>Requirements</dt><dd>${valOrGap(r.typical_requirements)}</dd>
     <dt>Contact route</dt><dd>${valOrGap(r.contact_route)}</dd>
-    <dt>Source</dt><dd>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(r.source_url)}</a>`:'<span class="mute">Not collected (null)</span>'}</dd>
+    <dt>Source</dt><dd>${srcLinks.length?srcLinks.join(' · '):'<span class="mute">Not collected (null)</span>'}</dd>
    </dl>
    <div class="row" style="margin-top:12px">
     <button class="pri" data-dr="${esc(r.partner_id)}" ${r.data_status==='NOT_COLLECTED'?'disabled':''}>${r.data_status==='NOT_COLLECTED'?'Partner details not collected':'Draft outreach email'}</button>
@@ -192,6 +199,7 @@ $('#drCards').addEventListener('click',async e=>{
  const r=DR.find(x=>x.partner_id===btn.dataset.dr),id=$('#drProd').value,p=prod(id);if(!r||!p)return;
  const fit=derivePartnerFit(p,r,CMP,TC);
  const tcList=TC.filter(t=>t.product_id===id).map(t=>`${t.test_case_id} (${t.scenario}): ingredient ${ING[t.ingredient_id]?.inci_name||t.ingredient_id}, input ${t.input_concentration_pct_ww??'null'}%, limit ${t.limit_pct_ww}%, expected ${t.expected_status} – ${t.expected_message} [${t.guidance_source_id}, ${t.legal_source_id}]`).join('\n');
+ const extraUrls=(Array.isArray(r.additional_source_urls)?r.additional_source_urls:[]).map(safeUrl).filter(Boolean);
  const old=btn.textContent;btn.disabled=true;btn.textContent='Drafting…';
  const out=$('#drEmailOut');out.value='Drafting outreach email…';
  $('#drEmailTitle').textContent=`Outreach email draft · ${r.name} (${p.product_id})`;
@@ -203,13 +211,13 @@ Additional outreach rules:
 - Stay strictly within the Marketing Reference proposed message and avoid every claim listed under claims to avoid.
 - Never claim regulatory approval, safety or compliance.
 - If the product is MG004 (or has compliance test cases listed below), NEVER say the product is compliant or safe; refer only to the compliance test status in the data (e.g. a 1% salicylic acid synthetic baseline screened within the scoped 2% w/w limit in test case TC001, with full safety assessment and regulatory compliance unassessed).
-- If partner data_status is PENDING_VERIFICATION or NOT_COLLECTED, begin the draft with a clear label: "[UNVERIFIED PARTNER INFO – verify terms, fees and contact route before sending]" and flag any unverified figures.
+- If partner data_status is PENDING_VERIFICATION or NOT_COLLECTED, or if status_note flags unverified/outdated items, begin the draft with a clear label: "[UNVERIFIED PARTNER INFO – verify terms, fees and contact route before sending]" and explicitly flag any caveats from status_note.
 - Include a concise Subject line and email body in plain text (no markdown symbols), British spelling, under 250 words.
 
 ${prodContext(id)}
 DERIVED PRODUCT FIT: ${fit.label} – ${fit.summary}
 COMPLIANCE TEST CASES ON RECORD FOR ${id}: ${tcList||'None on record.'}
-PARTNER ${r.partner_id}: name ${r.name}; type ${r.type}; data_status ${r.data_status}; description: ${r.description}; price_positioning: ${r.price_positioning||'NOT_COLLECTED'}; typical_requirements: ${r.typical_requirements||'NOT_COLLECTED'}; contact_route: ${r.contact_route||'NOT_COLLECTED'}; source_url: ${r.source_url||'NOT_COLLECTED'}.`;
+PARTNER ${r.partner_id}: name ${r.name}; type ${r.type}; data_status ${r.data_status}; status_note: ${r.status_note||'none'}; description: ${r.description||'NOT_COLLECTED'}; price_positioning: ${r.price_positioning||'NOT_COLLECTED'}; typical_requirements: ${r.typical_requirements||'NOT_COLLECTED'}; contact_route: ${r.contact_route||'NOT_COLLECTED'}; source_url: ${r.source_url||'NOT_COLLECTED'}; additional_source_urls: ${extraUrls.length?extraUrls.join(', '):'none'}.`;
  try{
   out.value=await generate(prompt);
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
