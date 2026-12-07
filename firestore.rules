@@ -1,0 +1,32 @@
+rules_version = '2';
+// GlowBridge AI – Firestore security rules (classroom prototype).
+// Signed-in users can read everything; they can write tasks, the checklist and the company profile.
+// Reference tables can be written by signed-in users so the team can seed them from the app.
+// For a real business, restrict reference-table writes to named admins.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    function isReferenceTable(t) {
+      return t in ['company','products','ingredients','productIngredients','testCases','competitors','research','marketing','sources'];
+    }
+
+    match /{table}/{id} {
+      allow read, write: if signedIn() && isReferenceTable(table);
+    }
+
+    match /tasks/{taskId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.status in ['todo', 'doing', 'done'];
+      allow delete: if signedIn();
+    }
+
+    match /hub/compliance {
+      allow read, write: if signedIn();
+    }
+  }
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlowBridge AI</title>
+<meta name="description" content="GlowBridge AI: an AI-powered business and GB trade hub for Maple Glow Naturals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+<nav class="rail" aria-label="Modules">
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--maple)"/><path d="M20 8l2.6 6 5.2-2.2-1.8 5.6 5.4 1.4-4.6 3.4 2.4 4.6-5.6-1-1.6 5.4L20 26.2 17.6 31.2 16 25.8l-5.6 1 2.4-4.6-4.6-3.4 5.4-1.4-1.8-5.6 5.2 2.2z" fill="#fff"/><rect x="19.2" y="26" width="1.6" height="7" fill="#fff"/></svg>
+    <b>GlowBridge AI<br><span class="mute small" style="font-family:Inter;font-weight:500">Maple Glow Naturals · GB launch</span></b>
+  </div>
+  <div class="nav" id="nav">
+    <div class="grp">Overview</div>
+    <a href="#start" data-v="start">Get started</a>
+    <a href="#dashboard" data-v="dashboard">Dashboard</a>
+    <a href="#products" data-v="products">Product profiles</a>
+    <div class="grp">Business operations</div>
+    <a href="#projects" data-v="projects">Projects &amp; approvals</a>
+    <a href="#meetings" data-v="meetings">Meeting recaps</a>
+    <a href="#knowledge" data-v="knowledge">Knowledge &amp; onboarding</a>
+    <div class="grp">GB trade support</div>
+    <a href="#checker" data-v="checker">Ingredient checker <span class="star">Hero</span></a>
+    <a href="#compliance" data-v="compliance">Compliance &amp; labels</a>
+    <a href="#landed-cost" data-v="landed-cost">Landed cost &amp; pricing</a>
+    <a href="#market" data-v="market">Market &amp; marketing</a>
+  </div>
+</nav>
+<main>
+
+<p class="pill" id="dataNote" style="margin:0 0 14px">Loading shared product database…</p>
+
+<!-- GET STARTED -->
+<section class="view" id="v-start">
+  <div class="top"><div><h1>Welcome to GlowBridge AI</h1><p class="mute">Set up your workspace in three steps: sign in, load the product database, and confirm your company profile.</p></div></div>
+  <div class="grid g2">
+    <div class="card"><h2>1. Sign in</h2><p id="authState"></p>
+      <div class="row"><button class="pri" id="btnSignIn">Sign in with Google</button><button id="btnSignOut" hidden>Sign out</button></div>
+      <h2 style="margin-top:22px">2. Load the product database</h2><p class="mute small" style="margin-top:0">Copies the team's shared product database (company, 4 products, 18 ingredients, competitors, test cases and 19 references) into Firebase Firestore. Run once per Firebase project; running it again resets the reference data.</p>
+      <div class="row"><button class="pri needs-auth" id="btnSeed">Load into Firestore</button><button class="needs-auth" id="btnSeedTasks">Add sample launch tasks</button></div>
+      <div class="out" id="startOut" aria-live="polite"></div></div>
+    <div class="card"><h2>3. Company profile</h2><p class="mute small" style="margin-top:0">Every AI feature uses this profile, so drafts match your brand.</p>
+      <form id="coForm" class="grid" style="gap:10px">
+        <div><label for="coName">Company name</label><input id="coName"></div>
+        <div><label for="coPos">Positioning</label><input id="coPos"></div>
+        <div><label for="coVoice">Brand voice</label><input id="coVoice"></div>
+        <div><label for="coCust">Target customers</label><input id="coCust"></div>
+        <button class="pri needs-auth" type="submit">Save profile</button>
+      </form>
+      <p class="note">Then open the Dashboard, or try the hero feature: the Ingredient checker.</p></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="view" id="v-dashboard">
+  <div class="top"><div><h1>GB launch at a glance</h1><p class="mute" id="coLine">Maple Glow Naturals · Vancouver → Great Britain</p></div><span class="pill" id="syncNote">Connecting…</span></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid g2">
+    <div class="card"><h2>Blocker digest</h2><p class="mute small" style="margin-top:0">Tasks waiting on the same decision are grouped, so one answer unblocks them all.</p><div id="digest"></div></div>
+    <div class="card"><h2>Weekly status report</h2><p class="mute small" style="margin-top:0">AI drafts a one-page RAG report from the live task list. Review before sending.</p>
+      <div class="row"><button class="pri" id="btnStatus">Draft this week's report</button><button id="copyStatus">Copy</button></div>
+      <div class="out" id="statusOut" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="view" id="v-products">
+  <div class="top"><div><h1>Product profiles</h1><p class="mute">One shared record per product. Every tool in GlowBridge reads from here, so data is entered once.</p></div></div>
+  <div class="pgrid" id="pGrid"></div>
+  <div class="grid g2">
+    <div class="card"><h2 id="pName"></h2><dl class="facts" id="pFacts"></dl></div>
+    <div class="card"><h2>Ingredients on record</h2><div class="scroll"><table class="stack"><thead><tr><th>INCI name</th><th>Function</th><th class="num">% w/w</th><th>Reference</th></tr></thead><tbody id="pIngr"></tbody></table></div>
+      <p class="note">Ingredient lists are partial synthetic test data, not formulations. Blank concentrations are unknown, not zero.</p></div>
+  </div>
+  <details class="card" style="margin-top:16px"><summary><b>Sources and references (APA 7)</b></summary><ol id="refList" class="small" style="padding-left:20px"></ol></details>
+</section>
+
+<!-- PROJECTS -->
+<section class="view" id="v-projects">
+  <div class="top"><div><h1>Projects &amp; approvals</h1><p class="mute">Shared task list for the GB launch, saved for the whole team.</p></div>
+    <select id="fArea" style="width:auto" aria-label="Filter by area"></select></div>
+  <div class="card" style="margin-bottom:16px"><h3>Add a task</h3>
+    <form class="form" id="taskForm">
+      <div style="grid-column:1/-1"><label for="tTitle">Task</label><input id="tTitle" required placeholder="e.g. Book UK freight forwarder"></div>
+      <div><label for="tArea">Area</label><select id="tArea"></select></div>
+      <div><label for="tOwner">Owner</label><input id="tOwner" placeholder="Name"></div>
+      <div><label for="tDue">Due</label><input id="tDue" type="date"></div>
+      <div><label for="tWait">Waiting on (optional)</label><input id="tWait" placeholder="Decision or approval"></div>
+      <button class="pri" type="submit">Add task</button>
+    </form>
+  </div>
+  <div class="card"><table class="stack"><thead><tr><th>Task</th><th>Area</th><th>Owner</th><th>Due</th><th>Waiting on</th><th>Status</th><th></th></tr></thead><tbody id="taskRows"></tbody></table>
+    <p class="mute" id="taskEmpty" style="display:none">No tasks yet. Add the first one above, or paste meeting notes into Meeting recaps.</p></div>
+</section>
+
+<!-- MEETINGS -->
+<section class="view" id="v-meetings">
+  <div class="top"><div><h1>Meeting recaps</h1><p class="mute">Paste call notes or a transcript. AI pulls out every action with an owner and a due date, and flags the ones missing either.</p></div></div>
+  <div class="grid g2">
+    <div class="card"><label for="mNotes">Meeting notes or transcript</label><textarea id="mNotes" style="min-height:260px"></textarea>
+      <div class="row" style="margin-top:10px"><button class="pri" id="btnExtract">Extract actions</button><button id="btnSampleNotes">Use sample notes</button></div>
+      <p class="note">Sample notes are fictional, written for this demo.</p></div>
+    <div class="card"><h2>Actions found</h2><div id="actOut"><p class="mute">Actions appear here after extraction.</p></div>
+      <div class="row" style="margin-top:10px"><button id="btnAddActs" disabled>Add selected to project</button></div></div>
+  </div>
+</section>
+
+<!-- KNOWLEDGE -->
+<section class="view" id="v-knowledge">
+  <div class="top"><div><h1>Knowledge &amp; onboarding</h1><p class="mute">Staff ask plain-language questions; answers come only from company documents and the product database, with the source named.</p></div></div>
+  <div class="grid g2">
+    <div class="card"><h2>Ask the knowledge base</h2><label for="kQ">Question</label><input id="kQ" placeholder="Which product contains salicylic acid, and what claims must we avoid?">
+      <div class="row" style="margin-top:10px"><button class="pri" id="btnAsk">Ask</button></div><div class="out" id="kOut" aria-live="polite"></div>
+      <h3 style="margin-top:18px">What the knowledge base contains</h3><div id="kDocs" class="small"></div><p class="note">Company procedures are sample content written for this demo; product facts come from the shared database.</p></div>
+    <div class="card"><h2>HR: hiring and onboarding</h2><label for="oTool">What do you need?</label><select id="oTool"><option value="plan">2-week onboarding plan</option><option value="job">Job description</option></select><label for="oRole" style="margin-top:10px">Role</label><select id="oRole"><option>GB customer service associate</option><option>E-commerce coordinator</option><option>Warehouse &amp; fulfilment assistant</option><option>Marketing assistant (GB launch)</option></select>
+      <label for="oName" style="margin-top:10px">New hire's first name (optional)</label><input id="oName">
+      <div class="row" style="margin-top:10px"><button class="pri" id="btnOnb">Generate</button><button id="copyOnb">Copy</button></div><div class="out" id="oOut" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<!-- INGREDIENT CHECKER (HERO) -->
+<section class="view" id="v-checker">
+  <div class="top"><div><h1>GB ingredient compliance checker</h1><p class="mute">Screens a product's ingredient concentrations against the GB limits held in the database, and never guesses a missing value.</p></div></div>
+  <div class="grid g2">
+    <div class="card"><h2>Screen a product</h2>
+      <label for="cProd">Product</label><select id="cProd"></select>
+      <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Ingredient</th><th class="num">On record</th><th>Result</th></tr></thead><tbody id="cRows"></tbody></table></div>
+      <h3 style="margin-top:18px">What-if test</h3><p class="mute small" style="margin-top:0">Try a different concentration. This never overwrites the baseline product record.</p>
+      <div class="form"><div><label for="wIng">Ingredient</label><select id="wIng"></select></div><div><label for="wVal">Concentration % w/w (blank = unknown)</label><input id="wVal" type="number" step="0.1" min="0" inputmode="decimal"></div><button class="pri" id="btnWhat">Check</button></div>
+    </div>
+    <div class="card"><h2>Result</h2><div id="cVerdict"><p class="mute">Choose an ingredient and press Check, or run the test cases below.</p></div>
+      <div class="row"><button id="btnExplain" disabled>Explain with AI</button></div><div class="out" id="cExplain" aria-live="polite"></div>
+      <p class="note">Passing one concentration check does not make a product safe or compliant. A safety assessment, SCPN notification and compliant labelling are still required.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="top" style="margin:0 0 6px"><div><h2>QA: compliance test cases</h2><p class="mute small">The three MG004 scenarios from the shared database, run through the same checker logic.</p></div><button class="pri" id="btnRunTests">Run all test cases</button></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>Scenario</th><th class="num">Input</th><th class="num">Limit</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody id="tcRows"></tbody></table></div></div>
+</section>
+
+<!-- COMPLIANCE + LABELS -->
+<section class="view" id="v-compliance">
+  <div class="top"><div><h1>Compliance &amp; labels</h1><p class="mute">What Maple Glow must have in place before selling cosmetics in Great Britain.</p></div></div>
+  <div class="grid g2">
+    <div class="card"><h2>Readiness checklist</h2><div class="bar"><i id="cBar" style="width:0"></i></div><p class="small mute" id="cPct"></p><div id="cList"></div>
+      <p class="note">Guidance summary only, not legal advice. See <a href="https://www.gov.uk/guidance/making-cosmetic-products-available-to-consumers-in-great-britain">GOV.UK guidance</a> (REF007) and confirm with the UK Responsible Person.</p></div>
+    <div class="card"><h2>AI label checker</h2><p class="mute small" style="margin-top:0">Builds a draft label from the product record, then checks it against GB label essentials and the claims to avoid.</p>
+      <label for="lProd">Product</label><select id="lProd"></select>
+      <label for="lText" style="margin-top:10px">Label text</label><textarea id="lText"></textarea>
+      <div class="row" style="margin-top:10px"><button class="pri" id="btnLabel">Check label</button><button id="btnDraftLabel">Draft label from record</button></div>
+      <div class="out" id="lOut" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<!-- LANDED COST -->
+<section class="view" id="v-landed-cost">
+  <div class="top"><div><h1>Landed cost &amp; GB pricing</h1><p class="mute">What one unit really costs once it lands in Great Britain, and whether the proposed price leaves enough margin.</p></div></div>
+  <div class="calc">
+    <div class="card"><h2>Inputs</h2>
+      <label for="pProd">Product</label><select id="pProd"></select>
+      <div class="inputs" style="margin-top:10px">
+        <div><label for="iCost">Unit cost (CAD)</label><input id="iCost" type="number" step="0.01"></div>
+        <div><label for="iWeight">Packed weight (g)</label><input id="iWeight" type="number"></div>
+        <div><label for="iFreight">Freight + insurance (CAD/kg)</label><input id="iFreight" type="number" step="0.1" value="12"></div>
+        <div><label for="iFx">CAD → GBP rate</label><input id="iFx" type="number" step="0.001" value="0.54"></div>
+        <div><label for="iDuty">Import duty %</label><input id="iDuty" type="number" step="0.1" value="0"></div>
+        <div><label for="iComp">GB compliance cost / unit (GBP)</label><input id="iComp" type="number" step="0.01" value="0.40"></div>
+        <div><label for="iDm">Distributor margin %</label><input id="iDm" type="number" value="25"></div>
+        <div><label for="iRm">Retailer margin %</label><input id="iRm" type="number" value="40"></div>
+      </div>
+      <p class="note">Unit cost and weight come from the product record (assumed values). Freight rate, exchange rate, compliance cost and margins are planning assumptions: edit them. Duty defaults to 0% on the assumption the goods qualify as Canadian-originating under the UK–Canada Trade Continuity Agreement; confirm the commodity code (heading 3304) on the UK Integrated Online Tariff.</p></div>
+    <div class="card"><h2>Result at the proposed price</h2><p class="mute small" style="margin:0">Maple Glow's margin per unit at the proposed RRP of <b id="rrpIn"></b></p><div class="big" id="mgMargin">£0.00</div>
+      <p class="small" id="landedLine"></p><div class="wf" id="wf"></div>
+      <div class="compare"><h3>Against GB competitors</h3><p class="mute small" style="margin:0" id="cmpLine"></p><div class="rng" id="rng"></div></div>
+      <p class="note" id="vatNote"></p></div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="view" id="v-market">
+  <div class="top"><div><h1>Market &amp; marketing</h1><p class="mute">Competitor evidence from GB retail listings, plus AI briefs that stay within the claims Maple Glow can support.</p></div><select id="mProd" style="width:auto" aria-label="Product"></select></div>
+  <div class="card" style="margin-bottom:16px"><h2>Competitor benchmarks</h2><div class="scroll"><table class="stack"><thead><tr><th>Product</th><th class="num">Size</th><th class="num">Benchmark price</th><th class="num">Per 100 mL</th><th>Positioning</th><th>Source</th></tr></thead><tbody id="cmpRows"></tbody></table></div>
+    <p class="note">Small purposive sample of Boots listings observed 28 Nov 2026; prices may change and do not represent the whole GB market.</p></div>
+  <div class="grid g2">
+    <div class="card"><label for="mTool">What do you need?</label>
+      <select id="mTool">
+        <option value="brief">Market research brief for this product</option>
+        <option value="content">Marketing content (product page + social post)</option>
+        <option value="claims">Screen my own marketing copy for risky claims</option>
+        <option value="distributor">Distributor checklist + outreach email</option>
+        <option value="negotiate">Negotiation brief for a GB retailer meeting</option>
+        <option value="supply">Supply-chain risks Canada → GB</option>
+      </select>
+      <label for="mExtra" style="margin-top:10px" id="mExtraL">Extra context (optional)</label><textarea id="mExtra" style="min-height:110px" placeholder="e.g. Meeting with a Manchester boutique chain next Tuesday"></textarea>
+      <div class="row" style="margin-top:10px"><button class="pri" id="btnMarket">Generate</button><button id="copyMarket">Copy</button></div>
+      <p class="note">AI uses only the database records shown here and names their source IDs. Fields marked NOT_COLLECTED are reported as gaps, not filled in.</p></div>
+    <div class="card"><h2 id="mTitle">Result</h2><div class="out" id="mOut" aria-live="polite" style="margin-top:0"></div><p class="mute" id="mEmpty">Choose a tool and press Generate.</p></div>
+  </div>
+</section>
+<p class="note" id="aiNote" style="margin-top:28px">Checking AI status…</p>
+</main>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
