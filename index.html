@@ -29,6 +29,7 @@
     <a href="#compliance" data-v="compliance">Compliance &amp; labels</a>
     <a href="#landed-cost" data-v="landed-cost">Landed cost &amp; pricing</a>
     <a href="#market" data-v="market">Market &amp; marketing</a>
+    <a href="#partners" data-v="partners">Distributor &amp; retailer finder</a>
   </div>
 </nav>
 <main>
@@ -198,6 +199,33 @@
       <div class="row" style="margin-top:10px"><button class="pri" id="btnMarket">Generate</button><button id="copyMarket">Copy</button></div>
       <p class="note">AI uses only the database records shown here and names their source IDs. Fields marked NOT_COLLECTED are reported as gaps, not filled in.</p></div>
     <div class="card"><h2 id="mTitle">Result</h2><div class="out" id="mOut" aria-live="polite" style="margin-top:0"></div><p class="mute" id="mEmpty">Choose a tool and press Generate.</p></div>
+  </div>
+</section>
+
+<!-- DISTRIBUTOR & RETAILER FINDER -->
+<section class="view" id="v-partners">
+  <div class="top"><div><h1>Distributor &amp; retailer finder</h1><p class="mute">Browse UK retailers, wholesale marketplaces and distributor placeholders, see derived product fit, and draft outreach emails from database records.</p></div></div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="form">
+      <div><label for="drProd">Product</label><select id="drProd"></select></div>
+      <div><label for="drType">Partner type</label>
+        <select id="drType">
+          <option value="">All types</option>
+          <option value="MAJOR_RETAILER">Major retailer</option>
+          <option value="WHOLESALE_MARKETPLACE">Wholesale marketplace</option>
+          <option value="DISTRIBUTOR">Distributor</option>
+          <option value="INDIE_RETAILER">Indie retailer</option>
+        </select>
+      </div>
+    </div>
+    <p class="note" id="drProdNote" style="margin-bottom:0"></p>
+  </div>
+  <div class="grid g2" id="drCards"></div>
+  <div class="card" style="margin-top:16px">
+    <div class="top" style="margin:0 0 8px"><div><h2 id="drEmailTitle">Outreach email draft</h2><p class="mute small" id="drEmailNote">Pick a product and click "Draft outreach email" on a partner card.</p></div></div>
+    <textarea id="drEmailOut" style="min-height:220px" placeholder="Editable outreach email draft will appear here."></textarea>
+    <div class="row" style="margin-top:10px"><button id="copyDrEmail">Copy</button></div>
+    <p class="note">AI uses only the database tables and marketing reference. Missing partner fields stay flagged as gaps, and banned claims are excluded.</p>
   </div>
 </section>
 <p class="note" id="aiNote" style="margin-top:28px">Checking AI status…</p>

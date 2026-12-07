@@ -8,7 +8,7 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
 
     function isReferenceTable(t) {
-      return t in ['company','products','ingredients','productIngredients','testCases','competitors','research','marketing','sources'];
+      return t in ['company','products','ingredients','productIngredients','testCases','competitors','research','marketing','sources','distributorRetailers'];
     }
 
     match /{table}/{id} {

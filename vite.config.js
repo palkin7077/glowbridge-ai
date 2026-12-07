@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite';
 
-// In development the web app runs on :3000 and forwards /api calls to the Node server on :8787.
+// In development the Express server mounts Vite middleware on :3000.
 export default defineConfig({
   server: {
+    host: '0.0.0.0',
     port: 3000,
-    proxy: { '/api': 'http://localhost:8787' },
+    allowedHosts: true,
+    hmr: false,
   },
   build: { outDir: 'dist', chunkSizeWarningLimit: 1500 },
 });

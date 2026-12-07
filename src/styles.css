@@ -45,9 +45,10 @@ main{padding:clamp(18px,3vw,40px) max(4vw,16px);max-width:1200px}
 .view{display:none}.view.on{display:block}
 .note{font-size:13px;color:var(--mute);margin-top:8px}
 .badge{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap;border:1px solid var(--line);background:var(--panel)}
-.b-FICTIONAL_DEMO,.b-SYNTHETIC_TEST_VALUE{color:var(--mute)}.b-VERIFIED_SOURCE{color:var(--ok);background:var(--okbg);border-color:transparent}
+.b-FICTIONAL_DEMO,.b-SYNTHETIC_TEST_VALUE{color:var(--mute)}.b-VERIFIED_SOURCE,.b-VERIFIED{color:var(--ok);background:var(--okbg);border-color:transparent}
 .b-PENDING_VERIFICATION,.b-ASSUMPTION,.b-NOT_SUBSTANTIATED,.b-UNKNOWN{color:var(--warn);background:var(--infobg);border-color:transparent}
 .b-NOT_COLLECTED,.b-NOT_ASSESSED{color:var(--mute)}
+.dr-warn{font-size:13px;padding:8px 10px;border-radius:10px;background:var(--infobg);color:var(--warn);margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line);padding:8px}
 td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}

@@ -5,7 +5,7 @@ import './styles.css';
 import { generate, aiStatus } from './lib/ai.js';
 import { firebaseEnabled, signIn, signOutUser, onUser } from './lib/firebase.js';
 import { loadReferenceData, seedReferenceData, seedSampleTasks, saveCompanyProfile, subscribe, addTask, updateTask, deleteTask, setCompliance, isOnline } from './lib/store.js';
-import { buildRules, screen as screenRule, landedCost, groupBlockers } from './lib/rules.js';
+import { buildRules, screen as screenRule, landedCost, groupBlockers, derivePartnerFit } from './lib/rules.js';
 
 // Labels each cell of a .stack table with its column name for the phone layout.
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
@@ -19,7 +19,7 @@ const gbp=n=>(n<0?'−£':'£')+Math.abs(isFinite(n)?n:0).toFixed(2);
 const badge=s=>s?`<span class="badge b-${esc(s)}">${esc(String(s).replace(/_/g,' ').toLowerCase())}</span>`:'';
 const isNum=v=>v!==null&&v!==undefined&&v!==''&&isFinite(Number(v));
 
-let D=null,CO=null,P=[],ING={},PI=[],TC=[],CMP=[],MR=[],MKT=[],SRC={};
+let D=null,CO=null,P=[],ING={},PI=[],TC=[],CMP=[],MR=[],MKT=[],DR=[],SRC={};
 const AREAS=['Compliance','Logistics','Marketing','Partners','Finance','HR & team'];
 const DOCS=[
  {t:'Returns & refunds policy',b:'Unopened products can be returned within 30 days of delivery for a full refund. Opened products can be returned within 14 days if the customer reports a skin reaction; ask for a photo and the batch number, log it and tell the UK Responsible Person the same day. GB customers have the statutory 14-day cancellation right for online orders; our 30-day window is more generous.'},
@@ -47,7 +47,7 @@ Attendees: Palkin, Vineet, Mae, Juliet (Pei Hsuan absent)
 - Check whether the "hydration" claim on MG002 needs evidence in the PIF.`;
 
 /* ---------- routing ---------- */
-const VIEWS=['start','dashboard','products','projects','meetings','knowledge','checker','compliance','landed-cost','market'];
+const VIEWS=['start','dashboard','products','projects','meetings','knowledge','checker','compliance','landed-cost','market','partners'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'start';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 
@@ -72,13 +72,13 @@ COMPETITORS: ${c.map(x=>`${x.competitor_id} ${x.product_name} – benchmark £${
 
 /* ---------- load product database (Firestore or bundled) ---------- */
 function applyData(d,from){
- D=d;ING={};SRC={};CO=D.company[0];P=D.products;D.ingredients.forEach(i=>ING[i.ingredient_id]=i);PI=D.productIngredients;TC=D.testCases;CMP=D.competitors;MR=D.research;MKT=D.marketing;D.sources.forEach(s=>SRC[s.source_id]=s);
+ D=d;ING={};SRC={};CO=D.company[0];P=D.products;D.ingredients.forEach(i=>ING[i.ingredient_id]=i);PI=D.productIngredients;TC=D.testCases;CMP=D.competitors;MR=D.research;MKT=D.marketing;DR=D.distributorRetailers||[];D.sources.forEach(s=>SRC[s.source_id]=s);
  $('#dataNote').textContent=`Product database (${from==='firestore'?'Firebase Firestore':'bundled seed file'}): ${P.length} products · ${D.ingredients.length} ingredients · ${CMP.length} competitor listings · ${D.sources.length} references`;
  $('#coLine').textContent=`${CO.company_name} · ${CO.city}, ${CO.province} → ${CO.target_market} · ${CO.positioning}`;
  const opts=P.map(p=>`<option value="${esc(p.product_id)}">${esc(p.product_id)} · ${esc(p.product_name)}</option>`).join('');
- ['#cProd','#lProd','#pProd','#mProd'].forEach(s=>$(s).innerHTML=opts);
+ ['#cProd','#lProd','#pProd','#mProd','#drProd'].forEach(s=>$(s).innerHTML=opts);
  $('#cProd').value=P.some(p=>p.product_id==='MG004')?'MG004':P[0].product_id;
- renderProducts(P[0].product_id);renderChecker();renderTests(false);setCost();renderCmp();draftLabel();renderKDocs();renderDash();renderStart();
+ renderProducts(P[0].product_id);renderChecker();renderTests(false);setCost();renderCmp();renderPartners();draftLabel();renderKDocs();renderDash();renderStart();
 }
 
 /* ---------- products view ---------- */
@@ -153,6 +153,77 @@ $('#btnMarket').addEventListener('click',()=>{const id=$('#mProd').value,tool=$(
  const research=MR.map(r=>`${r.research_id} ${r.topic}: ${r.finding||'NOT_COLLECTED'} (status ${r.data_status}${r.source_id?', '+r.source_id:''})`).join('\n');
  ask(`COMPANY: ${CO.company_name}, ${CO.city}, ${CO.country}; target market ${CO.target_market}; positioning ${CO.positioning}; philosophy ${CO.product_philosophy}; target customers ${CO.target_customers}; brand voice ${CO.brand_voice}; RRP range £${CO.rrp_min_gbp}–£${CO.rrp_max_gbp}.\n${prodContext(id)}\nMARKET RESEARCH:\n${research}\n${ex?(tool==='claims'?'MARKETING COPY TO SCREEN:\n':'EXTRA CONTEXT FROM USER: ')+ex+'\n':''}\nTASK: ${TOOLS[tool]}\n${GUARD}\nShort headings, under 380 words.`,$('#mOut'),$('#btnMarket'))});
 copy($('#copyMarket'),$('#mOut'));
+
+/* ---------- distributor & retailer finder ---------- */
+const TYPE_LBL={MAJOR_RETAILER:'Major retailer',WHOLESALE_MARKETPLACE:'Wholesale marketplace',DISTRIBUTOR:'Distributor',INDIE_RETAILER:'Indie retailer'};
+function renderPartners(){
+ const id=$('#drProd')?.value,type=$('#drType')?.value,p=prod(id);if(!p)return;
+ const m=MKT.find(x=>x.product_id===id),list=DR.filter(r=>!type||r.type===type);
+ $('#drProdNote').textContent=`${p.product_id} · ${p.product_name} (${p.category}, ${p.application_type}, ${p.size_value} ${p.size_unit}, proposed RRP £${Number(p.rrp_gbp).toFixed(2)}). Proposed messaging: ${m?.proposed_message||'none on record'}.`;
+ const valOrGap=v=>v?esc(v):'<span class="mute">Not collected (null)</span>';
+ $('#drCards').innerHTML=list.length?list.map(r=>{
+  const fit=derivePartnerFit(p,r,CMP,TC);
+  const url=safeUrl(r.source_url);
+  const warn=r.data_status==='PENDING_VERIFICATION'?'<div class="dr-warn">Unverified details: confirm fees, margins, minimum orders and contact route before relying on this partner record.</div>':r.data_status==='NOT_COLLECTED'?'<div class="dr-warn">Placeholder row: named partner details have not been collected yet.</div>':'';
+  return `<div class="card">
+   <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div><h3 style="margin:0">${esc(r.name)}</h3><span class="tag">${esc(TYPE_LBL[r.type]||r.type)}</span></div>
+    ${badge(r.data_status)}
+   </div>
+   ${warn}
+   <p class="small" style="margin:10px 0">${esc(r.description)}</p>
+   <dl class="facts small">
+    <dt>Derived fit</dt><dd><b>${esc(fit.label)}:</b> ${esc(fit.summary)}</dd>
+    <dt>Price positioning</dt><dd>${valOrGap(r.price_positioning)}</dd>
+    <dt>Requirements</dt><dd>${valOrGap(r.typical_requirements)}</dd>
+    <dt>Contact route</dt><dd>${valOrGap(r.contact_route)}</dd>
+    <dt>Source</dt><dd>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(r.source_url)}</a>`:'<span class="mute">Not collected (null)</span>'}</dd>
+   </dl>
+   <div class="row" style="margin-top:12px">
+    <button class="pri" data-dr="${esc(r.partner_id)}" ${r.data_status==='NOT_COLLECTED'?'disabled':''}>${r.data_status==='NOT_COLLECTED'?'Partner details not collected':'Draft outreach email'}</button>
+   </div>
+  </div>`;
+ }).join(''):'<p class="mute">No partners match this type filter.</p>';
+}
+$('#drProd').addEventListener('change',renderPartners);
+$('#drType').addEventListener('change',renderPartners);
+$('#drCards').addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-dr]');if(!btn)return;
+ const r=DR.find(x=>x.partner_id===btn.dataset.dr),id=$('#drProd').value,p=prod(id);if(!r||!p)return;
+ const fit=derivePartnerFit(p,r,CMP,TC);
+ const tcList=TC.filter(t=>t.product_id===id).map(t=>`${t.test_case_id} (${t.scenario}): ingredient ${ING[t.ingredient_id]?.inci_name||t.ingredient_id}, input ${t.input_concentration_pct_ww??'null'}%, limit ${t.limit_pct_ww}%, expected ${t.expected_status} – ${t.expected_message} [${t.guidance_source_id}, ${t.legal_source_id}]`).join('\n');
+ const old=btn.textContent;btn.disabled=true;btn.textContent='Drafting…';
+ const out=$('#drEmailOut');out.value='Drafting outreach email…';
+ $('#drEmailTitle').textContent=`Outreach email draft · ${r.name} (${p.product_id})`;
+ $('#drEmailNote').textContent=r.data_status==='VERIFIED'?'Verified partner route — review and edit placeholders before sending.':'Unverified partner info — verify terms, fees and contact route before sending.';
+ const prompt=`Write an editable B2B outreach email from ${CO.company_name} (${CO.city}, ${CO.country}; positioning: ${CO.positioning}; brand voice: ${CO.brand_voice}; target customers: ${CO.target_customers}) to ${r.name}.
+${GUARD}
+Additional outreach rules:
+- Use ONLY the product, marketing reference, compliance test status and partner data below. Never invent contacts, wholesale margins, minimum orders, certifications or trade eligibility. Use [to confirm] for missing commercial details.
+- Stay strictly within the Marketing Reference proposed message and avoid every claim listed under claims to avoid.
+- Never claim regulatory approval, safety or compliance.
+- If the product is MG004 (or has compliance test cases listed below), NEVER say the product is compliant or safe; refer only to the compliance test status in the data (e.g. a 1% salicylic acid synthetic baseline screened within the scoped 2% w/w limit in test case TC001, with full safety assessment and regulatory compliance unassessed).
+- If partner data_status is PENDING_VERIFICATION or NOT_COLLECTED, begin the draft with a clear label: "[UNVERIFIED PARTNER INFO – verify terms, fees and contact route before sending]" and flag any unverified figures.
+- Include a concise Subject line and email body in plain text (no markdown symbols), British spelling, under 250 words.
+
+${prodContext(id)}
+DERIVED PRODUCT FIT: ${fit.label} – ${fit.summary}
+COMPLIANCE TEST CASES ON RECORD FOR ${id}: ${tcList||'None on record.'}
+PARTNER ${r.partner_id}: name ${r.name}; type ${r.type}; data_status ${r.data_status}; description: ${r.description}; price_positioning: ${r.price_positioning||'NOT_COLLECTED'}; typical_requirements: ${r.typical_requirements||'NOT_COLLECTED'}; contact_route: ${r.contact_route||'NOT_COLLECTED'}; source_url: ${r.source_url||'NOT_COLLECTED'}.`;
+ try{
+  out.value=await generate(prompt);
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(err){
+  out.value=(err&&err.message)||'Something went wrong with the AI request. Please try again.';
+ }finally{
+  btn.disabled=r.data_status==='NOT_COLLECTED';btn.textContent=old;
+ }
+});
+$('#copyDrEmail').addEventListener('click',async()=>{
+ const b=$('#copyDrEmail');
+ try{await navigator.clipboard.writeText($('#drEmailOut').value);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}
+ catch{b.textContent='Copy failed'}
+});
 
 /* ---------- knowledge + onboarding ---------- */
 function kbText(){return DOCS.map(d=>`### ${d.t}\n${d.b}`).join('\n\n')+`\n\n### Brand profile (database CO001)\nPositioning ${CO.positioning}; philosophy ${CO.product_philosophy}; values ${CO.brand_values}; target customers ${CO.target_customers}; voice ${CO.brand_voice}.\n\n`+P.map(p=>`### Product profile ${p.product_id}\n`+prodContext(p.product_id)).join('\n\n')}

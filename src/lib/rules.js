@@ -84,3 +84,66 @@ export function groupBlockers(tasks) {
   }
   return Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
 }
+
+/**
+ * Derives partner-product fit strictly from the product record, competitor benchmarks,
+ * partner price_positioning/type, and product compliance test cases. Never guesses unknown fields.
+ */
+export function derivePartnerFit(product, partner, competitors = [], testCases = []) {
+  if (!product || !partner) {
+    return { status: 'UNKNOWN', label: 'Insufficient data', summary: 'Select a product and partner to assess fit.' };
+  }
+  if (partner.data_status === 'NOT_COLLECTED') {
+    return {
+      status: 'NOT_COLLECTED',
+      label: 'Cannot assess yet',
+      summary: `No named partner details on record for this channel. Collect partner profiles and commercial terms before assessing fit for ${product.product_name}.`,
+    };
+  }
+
+  const rrp = Number(product.rrp_gbp);
+  const prodCmps = competitors.filter((c) => c.related_product_id === product.product_id);
+  const prices = prodCmps.map((c) => Number(c.benchmark_price_gbp)).filter(Number.isFinite);
+  const hasBench = prices.length > 0;
+  const lo = hasBench ? Math.min(...prices) : null;
+  const hi = hasBench ? Math.max(...prices) : null;
+
+  const parts = [];
+  let status = 'MODERATE';
+  let label = 'Needs positioning & verification';
+
+  if (partner.price_positioning && hasBench && Number.isFinite(rrp)) {
+    if (rrp > hi) {
+      status = 'CHALLENGE';
+      label = 'Priced above observed benchmarks';
+      parts.push(`Proposed RRP (£${rrp.toFixed(2)}) sits above the observed ${partner.name} ${product.category.toLowerCase()} benchmarks (£${lo.toFixed(2)}–£${hi.toFixed(2)}), so differentiation and margin room need review.`);
+    } else if (rrp < lo) {
+      status = 'STRONG';
+      label = 'Value vs observed benchmarks';
+      parts.push(`Proposed RRP (£${rrp.toFixed(2)}) is below the observed ${partner.name} ${product.category.toLowerCase()} benchmarks (£${lo.toFixed(2)}–£${hi.toFixed(2)}).`);
+    } else {
+      status = 'STRONG';
+      label = 'Aligned with observed benchmarks';
+      parts.push(`Proposed RRP (£${rrp.toFixed(2)}) sits within observed ${partner.name} ${product.category.toLowerCase()} benchmarks (£${lo.toFixed(2)}–£${hi.toFixed(2)}).`);
+    }
+  } else {
+    parts.push(`Partner price positioning is not collected; ${product.product_id} (${product.category.toLowerCase()}, ${product.application_type.toLowerCase()}, ${product.size_value} ${product.size_unit}) has a proposed RRP of £${Number.isFinite(rrp) ? rrp.toFixed(2) : 'unknown'}${hasBench ? ` vs Boots category benchmarks of £${lo.toFixed(2)}–£${hi.toFixed(2)}` : ''}.`);
+  }
+
+  if (partner.type === 'WHOLESALE_MARKETPLACE') {
+    parts.push(`Matches ${product.product_name}'s accessible-premium direct-to-indie positioning, though brand-side fees and terms are unconfirmed.`);
+  } else if (partner.type === 'MAJOR_RETAILER') {
+    parts.push(`Major UK retail route: buyer submission requires GB compliance readiness (CPSR, SCPN, UK RP, labelling) and retail margin verification.`);
+  }
+
+  const prodTests = testCases.filter((t) => t.product_id === product.product_id);
+  if (prodTests.length > 0) {
+    parts.push(`${product.product_id} has restricted-ingredient QA test cases on record (not a compliance or safety sign-off).`);
+  }
+
+  if (partner.product_fit) {
+    parts.push(partner.product_fit);
+  }
+
+  return { status, label, summary: parts.join(' ') };
+}

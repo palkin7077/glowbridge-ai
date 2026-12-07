@@ -20,6 +20,7 @@ export const TABLES = {
   research: (r) => r.research_id,
   marketing: (r) => r.marketing_id,
   sources: (r) => r.source_id,
+  distributorRetailers: (r) => r.partner_id,
 };
 
 const online = () => Boolean(db && auth && auth.currentUser);
@@ -33,14 +34,27 @@ export async function loadReferenceData() {
     if (products.empty) return { data: bundled, from: 'bundled' };
     const out = { meta: bundled.meta };
     for (const name of Object.keys(TABLES)) {
-      const snap = name === 'products' ? products : await getDocs(collection(db, name));
-      out[name] = snap.docs.map((d) => d.data());
+      if (name === 'products') {
+        out[name] = products.docs.map((d) => d.data());
+        continue;
+      }
+      try {
+        const snap = await getDocs(collection(db, name));
+        out[name] = snap.empty && bundled[name] ? bundled[name] : snap.docs.map((d) => d.data());
+      } catch (tableErr) {
+        if (name === 'distributorRetailers' && bundled[name]) {
+          out[name] = bundled[name];
+        } else {
+          throw tableErr;
+        }
+      }
     }
     const byId = (k) => (a, b) => String(a[k]).localeCompare(String(b[k]));
     out.products.sort(byId('product_id'));
     out.ingredients.sort(byId('ingredient_id'));
     out.testCases.sort(byId('test_case_id'));
     out.sources.sort(byId('source_id'));
+    out.distributorRetailers.sort(byId('partner_id'));
     return { data: out, from: 'firestore' };
   } catch (e) {
     console.warn('Falling back to bundled data:', e);

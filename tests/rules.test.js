@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildRules, screen, runTestCases, landedCost, groupBlockers } from '../src/lib/rules.js';
+import { buildRules, screen, runTestCases, landedCost, groupBlockers, derivePartnerFit } from '../src/lib/rules.js';
 
 const data = JSON.parse(readFileSync(new URL('../src/data/glowbridge_data.json', import.meta.url)));
 
@@ -44,4 +44,22 @@ test('blocker digest groups open tasks by decision and ignores done tasks', () =
   assert.equal(g.length, 1);
   assert.equal(g[0][0], 'Price sign-off');
   assert.equal(g[0][1].length, 2);
+});
+
+test('derivePartnerFit derives fit from product, benchmarks, and partner status', () => {
+  const mg001 = data.products.find((p) => p.product_id === 'MG001');
+  const mg004 = data.products.find((p) => p.product_id === 'MG004');
+  const boots = data.distributorRetailers.find((p) => p.partner_id === 'DR001');
+  const distPlaceholder = data.distributorRetailers.find((p) => p.partner_id === 'DR005');
+
+  const fit1 = derivePartnerFit(mg001, boots, data.competitors, data.testCases);
+  assert.equal(fit1.status, 'STRONG');
+  assert.match(fit1.summary, /£15\.00/);
+
+  const fit4 = derivePartnerFit(mg004, boots, data.competitors, data.testCases);
+  assert.equal(fit4.status, 'CHALLENGE');
+  assert.match(fit4.summary, /restricted-ingredient QA test cases/i);
+
+  const fitPlaceholder = derivePartnerFit(mg001, distPlaceholder, data.competitors, data.testCases);
+  assert.equal(fitPlaceholder.status, 'NOT_COLLECTED');
 });
