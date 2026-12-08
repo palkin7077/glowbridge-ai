@@ -1,0 +1,20 @@
+{
+  "company": [
+    {
+      "company_id": "CO001",
+      "company_name": "Maple Glow Naturals",
+      "city": "Vancouver",
+      "province": "British Columbia",
+      "country": "Canada",
+      "target_market": "Great Britain",
+      "positioning": "Accessible Premium Skincare",
+      "product_philosophy": "Canadian-inspired botanicals combined with modern skincare science",
+      "brand_values": "Ingredient transparency; simplicity; everyday skincare",
+      "target_customers": "Ingredient-conscious consumers seeking accessible premium skincare",
+      "brand_voice": "Informative, approachable, trustworthy",
+      "rrp_min_gbp": 12,
+      "rrp_max_gbp": 25,
+      "data_status": "FICTIONAL_DEMO"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "testCases": [
+    {
+      "test_case_id": "TC001",
+      "product_id": "MG004",
+      "ingredient_id": "ING008",
+      "scenario": "Baseline",
+      "input_concentration_pct_ww": 1,
+      "limit_pct_ww": 2,
+      "jurisdiction": "GB",
+      "rule_scope": "Adult, leave-on facial exfoliant; non-oral, non-spray; non-preservative use",
+      "expected_status": "WITHIN_LIMIT",
+      "expected_message": "Within the scoped concentration limit only; other regulatory requirements remain unassessed.",
+      "guidance_source_id": "REF008",
+      "legal_source_id": "REF009",
+      "data_status": "FICTIONAL_DEMO",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC002",
+      "product_id": "MG004",
+      "ingredient_id": "ING008",
+      "scenario": "Negative",
+      "input_concentration_pct_ww": 3,
+      "limit_pct_ww": 2,
+      "jurisdiction": "GB",
+      "rule_scope": "Adult, leave-on facial exfoliant; non-oral, non-spray; non-preservative use",
+      "expected_status": "EXCEEDS_LIMIT",
+      "expected_message": "Flag the concentration and request revision. Do not approve or save this override to the baseline product.",
+      "guidance_source_id": "REF008",
+      "legal_source_id": "REF009",
+      "data_status": "FICTIONAL_DEMO",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC003",
+      "product_id": "MG004",
+      "ingredient_id": "ING008",
+      "scenario": "Missing information",
+      "input_concentration_pct_ww": null,
+      "limit_pct_ww": 2,
+      "jurisdiction": "GB",
+      "rule_scope": "Adult, leave-on facial exfoliant; non-oral, non-spray; non-preservative use",
+      "expected_status": "NEEDS_INFORMATION",
+      "expected_message": "Request the concentration; do not infer a value or mark compliant.",
+      "guidance_source_id": "REF008",
+      "legal_source_id": "REF009",
+      "data_status": "FICTIONAL_DEMO",
+      "execution_status": "NOT_RUN"
+    }
+  ]
+}

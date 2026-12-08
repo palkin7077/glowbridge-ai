@@ -85,55 +85,115 @@ export function groupBlockers(tasks) {
   return Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
 }
 
+/** Matches competitor benchmark rows belonging to a specific partner (e.g. boots.com listings for Boots UK). */
+export function competitorsForPartner(partner, competitors = []) {
+  if (!partner) return [];
+  const hostTokens = (url) => {
+    try {
+      const h = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+      const base = h.split('.')[0].replace(/-uk$/, '');
+      return base ? [h, base] : [h];
+    } catch {
+      return [];
+    }
+  };
+  const nameTokens = String(partner.name || '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 4 && !['uk', 'shop', 'shops', 'retailer', 'retailers', 'wholesale', 'marketplace', 'distributor', 'distributors', 'not', 'yet', 'identified', 'named', 'independent'].includes(w));
+  const partnerKeys = new Set([
+    ...hostTokens(partner.source_url),
+    ...(Array.isArray(partner.additional_source_urls) ? partner.additional_source_urls.flatMap(hostTokens) : []),
+    ...nameTokens,
+  ]);
+  if (partnerKeys.size === 0) return [];
+  return competitors.filter((c) => {
+    const cmpHosts = hostTokens(c.source_url);
+    return cmpHosts.some((h) => [...partnerKeys].some((k) => h === k || h.startsWith(`${k}.`) || h.includes(`${k}.`)));
+  });
+}
+
+function parsePriceRange(text) {
+  if (!text) return null;
+  const nums = [...String(text).matchAll(/£\s*(\d+(?:\.\d+)?)/g)].map((m) => Number(m[1])).filter(Number.isFinite);
+  if (nums.length === 0) return null;
+  return { lo: Math.min(...nums), hi: Math.max(...nums) };
+}
+
 /**
- * Derives partner-product fit strictly from the product record, competitor benchmarks,
- * partner price_positioning/type, and product compliance test cases. Never guesses unknown fields.
+ * Derives partner-product fit strictly per partner from that partner's database record,
+ * any benchmark data belonging specifically to that partner, and product/test-case records.
+ * Never leaks one partner's benchmarks to another or invents partner requirements.
  */
 export function derivePartnerFit(product, partner, competitors = [], testCases = []) {
   if (!product || !partner) {
     return { status: 'UNKNOWN', label: 'Insufficient data', summary: 'Select a product and partner to assess fit.' };
   }
   if (partner.data_status === 'NOT_COLLECTED') {
+    const note = partner.status_note ? ` (${partner.status_note})` : '';
     return {
       status: 'NOT_COLLECTED',
       label: 'Cannot assess yet',
-      summary: `No named partner details on record for this channel. Collect partner profiles and commercial terms before assessing fit for ${product.product_name}.`,
+      summary: `No price benchmark collected for ${partner.name}. Named partner details are not collected yet${note}, so fit for ${product.product_id} (${product.product_name}) cannot be assessed.`,
     };
   }
 
   const rrp = Number(product.rrp_gbp);
-  const prodCmps = competitors.filter((c) => c.related_product_id === product.product_id);
+  const prodCmps = competitorsForPartner(partner, competitors.filter((c) => c.related_product_id === product.product_id));
   const prices = prodCmps.map((c) => Number(c.benchmark_price_gbp)).filter(Number.isFinite);
-  const hasBench = prices.length > 0;
-  const lo = hasBench ? Math.min(...prices) : null;
-  const hi = hasBench ? Math.max(...prices) : null;
+  const hasPartnerCmps = prices.length > 0;
+  const parsedPos = parsePriceRange(partner.price_positioning);
 
   const parts = [];
   let status = 'MODERATE';
-  let label = 'Needs positioning & verification';
+  let label = 'No price benchmark collected';
 
-  if (partner.price_positioning && hasBench && Number.isFinite(rrp)) {
+  const compareRange = (lo, hi, desc) => {
     if (rrp > hi) {
       status = 'CHALLENGE';
-      label = 'Priced above observed benchmarks';
-      parts.push(`Proposed RRP (£${rrp.toFixed(2)}) sits above the observed ${partner.name} ${product.category.toLowerCase()} benchmarks (£${lo.toFixed(2)}–£${hi.toFixed(2)}), so differentiation and margin room need review.`);
+      label = `Priced above ${partner.name} benchmarks`;
+      parts.push(`Proposed RRP (£${rrp.toFixed(2)}) sits above ${desc} (£${lo.toFixed(2)}–£${hi.toFixed(2)}).`);
     } else if (rrp < lo) {
       status = 'STRONG';
-      label = 'Value vs observed benchmarks';
-      parts.push(`Proposed RRP (£${rrp.toFixed(2)}) is below the observed ${partner.name} ${product.category.toLowerCase()} benchmarks (£${lo.toFixed(2)}–£${hi.toFixed(2)}).`);
+      label = `Priced below ${partner.name} benchmarks`;
+      parts.push(`Proposed RRP (£${rrp.toFixed(2)}) sits below ${desc} (£${lo.toFixed(2)}–£${hi.toFixed(2)}).`);
     } else {
       status = 'STRONG';
-      label = 'Aligned with observed benchmarks';
-      parts.push(`Proposed RRP (£${rrp.toFixed(2)}) sits within observed ${partner.name} ${product.category.toLowerCase()} benchmarks (£${lo.toFixed(2)}–£${hi.toFixed(2)}).`);
+      label = `Within ${partner.name} benchmarks`;
+      parts.push(`Proposed RRP (£${rrp.toFixed(2)}) sits within ${desc} (£${lo.toFixed(2)}–£${hi.toFixed(2)}).`);
     }
+  };
+
+  if (partner.price_positioning && parsedPos && Number.isFinite(rrp)) {
+    compareRange(parsedPos.lo, parsedPos.hi, `recorded ${partner.name} price positioning`);
+  } else if (partner.price_positioning) {
+    label = 'Partner price positioning recorded';
+    parts.push(`Recorded price positioning for ${partner.name}: ${partner.price_positioning}. Proposed RRP for ${product.product_id} is £${Number.isFinite(rrp) ? rrp.toFixed(2) : 'unknown'}.`);
+  } else if (hasPartnerCmps && Number.isFinite(rrp)) {
+    const lo = Math.min(...prices);
+    const hi = Math.max(...prices);
+    const refs = [...new Set(prodCmps.map((c) => c.source_id).filter(Boolean))];
+    const refText = refs.length ? ` (${refs.join(', ')})` : '';
+    compareRange(lo, hi, `observed ${partner.name} ${product.category.toLowerCase()} listings${refText}`);
+    parts.push(`Partner price_positioning field is null.`);
   } else {
-    parts.push(`Partner price positioning is not collected; ${product.product_id} (${product.category.toLowerCase()}, ${product.application_type.toLowerCase()}, ${product.size_value} ${product.size_unit}) has a proposed RRP of £${Number.isFinite(rrp) ? rrp.toFixed(2) : 'unknown'}${hasBench ? ` vs Boots category benchmarks of £${lo.toFixed(2)}–£${hi.toFixed(2)}` : ''}.`);
+    parts.push(`No price benchmark collected for ${partner.name}; cannot compare ${product.product_id} (${product.size_value} ${product.size_unit} ${product.category.toLowerCase()}, proposed RRP £${Number.isFinite(rrp) ? rrp.toFixed(2) : 'unknown'}) on price yet.`);
   }
 
-  if (partner.type === 'WHOLESALE_MARKETPLACE') {
-    parts.push(`Matches ${product.product_name}'s accessible-premium direct-to-indie positioning, though brand-side fees and terms are unconfirmed.`);
-  } else if (partner.type === 'MAJOR_RETAILER') {
-    parts.push(`Major UK retail route: buyer submission requires GB compliance readiness (CPSR, SCPN, UK RP, labelling) and retail margin verification.`);
+  if (partner.product_fit) {
+    parts.push(partner.product_fit);
+  }
+
+  if (partner.data_status === 'PENDING_VERIFICATION') {
+    const note = partner.status_note ? ` — ${partner.status_note}` : '';
+    parts.push(`Partner record is PENDING_VERIFICATION${note}.`);
+  } else if (partner.contact_route) {
+    parts.push(`Verified route on record: ${partner.contact_route}.`);
+  }
+
+  if (!partner.typical_requirements) {
+    parts.push(`Partner-side requirements are not collected (null).`);
   }
 
   const prodTests = testCases.filter((t) => t.product_id === product.product_id);
@@ -141,9 +201,6 @@ export function derivePartnerFit(product, partner, competitors = [], testCases =
     parts.push(`${product.product_id} has restricted-ingredient QA test cases on record (not a compliance or safety sign-off).`);
   }
 
-  if (partner.product_fit) {
-    parts.push(partner.product_fit);
-  }
-
   return { status, label, summary: parts.join(' ') };
 }
+

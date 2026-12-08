@@ -46,23 +46,34 @@ test('blocker digest groups open tasks by decision and ignores done tasks', () =
   assert.equal(g[0][1].length, 2);
 });
 
-test('derivePartnerFit derives fit from product, benchmarks, and partner status', () => {
+test('derivePartnerFit builds per-partner fit without leaking Boots benchmarks or inventing requirements', () => {
   const mg001 = data.products.find((p) => p.product_id === 'MG001');
   const mg004 = data.products.find((p) => p.product_id === 'MG004');
   const boots = data.distributorRetailers.find((p) => p.partner_id === 'DR001');
+  const superdrug = data.distributorRetailers.find((p) => p.partner_id === 'DR002');
+  const hb = data.distributorRetailers.find((p) => p.partner_id === 'DR003');
+  const faire = data.distributorRetailers.find((p) => p.partner_id === 'DR004');
   const distPlaceholder = data.distributorRetailers.find((p) => p.partner_id === 'DR005');
 
-  const fit1 = derivePartnerFit(mg001, boots, data.competitors, data.testCases);
-  assert.equal(fit1.status, 'MODERATE');
-  assert.match(fit1.summary, /£15\.00/);
+  const fitBoots1 = derivePartnerFit(mg001, boots, data.competitors, data.testCases);
+  assert.equal(fitBoots1.status, 'STRONG');
+  assert.match(fitBoots1.summary, /£15\.00/);
+  assert.match(fitBoots1.summary, /Boots UK/);
 
-  const bootsWithPos = { ...boots, price_positioning: 'Observed £6.10–£28.00' };
-  assert.equal(derivePartnerFit(mg001, bootsWithPos, data.competitors, data.testCases).status, 'STRONG');
+  const fitBoots4 = derivePartnerFit(mg004, boots, data.competitors, data.testCases);
+  assert.equal(fitBoots4.status, 'CHALLENGE');
+  assert.match(fitBoots4.summary, /restricted-ingredient QA test cases/i);
+  assert.doesNotMatch(fitBoots4.summary, /CPSR|SCPN|UK RP|margin verification/i);
 
-  const fit4 = derivePartnerFit(mg004, bootsWithPos, data.competitors, data.testCases);
-  assert.equal(fit4.status, 'CHALLENGE');
-  assert.match(fit4.summary, /restricted-ingredient QA test cases/i);
+  for (const other of [superdrug, hb, faire]) {
+    const f = derivePartnerFit(mg001, other, data.competitors, data.testCases);
+    assert.equal(f.status, 'MODERATE');
+    assert.ok(f.summary.includes(`No price benchmark collected for ${other.name}`), `${other.name} missing no-benchmark notice`);
+    assert.doesNotMatch(f.summary, /Boots/i);
+    assert.doesNotMatch(f.summary, /CPSR|SCPN|UK RP|margin verification|positioning match|Matches .* positioning/i);
+  }
 
   const fitPlaceholder = derivePartnerFit(mg001, distPlaceholder, data.competitors, data.testCases);
   assert.equal(fitPlaceholder.status, 'NOT_COLLECTED');
+  assert.ok(fitPlaceholder.summary.includes(`No price benchmark collected for ${distPlaceholder.name}`));
 });

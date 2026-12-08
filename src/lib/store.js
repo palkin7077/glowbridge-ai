@@ -42,7 +42,7 @@ export async function loadReferenceData() {
         const snap = await getDocs(collection(db, name));
         out[name] = snap.empty && bundled[name] ? bundled[name] : snap.docs.map((d) => d.data());
       } catch (tableErr) {
-        if (name === 'distributorRetailers' && bundled[name]) {
+        if (bundled[name]) {
           out[name] = bundled[name];
         } else {
           throw tableErr;

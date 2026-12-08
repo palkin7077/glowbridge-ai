@@ -1,0 +1,642 @@
+{
+  "products": [
+    {
+      "product_id": "MG001",
+      "company_id": "CO001",
+      "product_name": "Maple & Oat Gentle Cleanser",
+      "category": "Cleanser",
+      "application_type": "Rinse-off",
+      "intended_use": "Daily facial cleansing",
+      "size_value": 150,
+      "size_unit": "mL",
+      "rrp_gbp": 15,
+      "unit_cost_cad": 6,
+      "packed_weight_g": 190,
+      "manufacturing_country": "Canada",
+      "intended_age_group": "Adult",
+      "testing_purpose": "Test rinse-off classification, ingredient screening and basic product descriptions.",
+      "inspiration_source_id": "REF001",
+      "data_status": "FICTIONAL_DEMO",
+      "notes": "Commercial values assumed; no safety assessment."
+    },
+    {
+      "product_id": "MG002",
+      "company_id": "CO001",
+      "product_name": "Maple Hydration Serum",
+      "category": "Serum",
+      "application_type": "Leave-on",
+      "intended_use": "Daily facial hydration",
+      "size_value": 30,
+      "size_unit": "mL",
+      "rrp_gbp": 19,
+      "unit_cost_cad": 7,
+      "packed_weight_g": 80,
+      "manufacturing_country": "Canada",
+      "intended_age_group": "Adult",
+      "testing_purpose": "Test ingredient-based marketing, hydration claims and competitor price comparison.",
+      "inspiration_source_id": "REF003",
+      "data_status": "FICTIONAL_DEMO",
+      "notes": "Commercial values assumed; no safety assessment."
+    },
+    {
+      "product_id": "MG003",
+      "company_id": "CO001",
+      "product_name": "Oat & Shea Daily Moisturiser",
+      "category": "Moisturiser",
+      "application_type": "Leave-on",
+      "intended_use": "Daily facial moisturising",
+      "size_value": 50,
+      "size_unit": "mL",
+      "rrp_gbp": 22,
+      "unit_cost_cad": 8,
+      "packed_weight_g": 110,
+      "manufacturing_country": "Canada",
+      "intended_age_group": "Adult",
+      "testing_purpose": "Test leave-on classification, product knowledge retrieval and employee training.",
+      "inspiration_source_id": "REF002",
+      "data_status": "FICTIONAL_DEMO",
+      "notes": "Commercial values assumed; no safety assessment."
+    },
+    {
+      "product_id": "MG004",
+      "company_id": "CO001",
+      "product_name": "Maple Renewal Night Serum",
+      "category": "Night Treatment",
+      "application_type": "Leave-on",
+      "intended_use": "Non-spray facial exfoliation (not preservative use)",
+      "size_value": 30,
+      "size_unit": "mL",
+      "rrp_gbp": 24,
+      "unit_cost_cad": 8.5,
+      "packed_weight_g": 80,
+      "manufacturing_country": "Canada",
+      "intended_age_group": "Adult",
+      "testing_purpose": "Test restricted ingredient identification, concentration screening and marketing claim limitations.",
+      "inspiration_source_id": "REF004",
+      "data_status": "FICTIONAL_DEMO",
+      "notes": "Baseline 1% salicylic acid; non-production QA fixture only."
+    }
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ING001",
+      "inci_name": "Acer Saccharum Extract",
+      "common_name": "Sugar maple extract",
+      "function": "Skin conditioning",
+      "ingredient_group": "Key",
+      "source_id": "REF006",
+      "reference_status": "VERIFIED_SOURCE",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name and skin-conditioning function checked; not proof of GB authorisation."
+    },
+    {
+      "ingredient_id": "ING002",
+      "inci_name": "Avena Sativa Kernel Flour",
+      "common_name": "Oat kernel flour",
+      "function": "Skin conditioning",
+      "ingredient_group": "Key",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING003",
+      "inci_name": "Glycerin",
+      "common_name": "Glycerin",
+      "function": "Humectant",
+      "ingredient_group": "Key",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING004",
+      "inci_name": "Sodium Hyaluronate",
+      "common_name": "Sodium hyaluronate",
+      "function": "Humectant",
+      "ingredient_group": "Key",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING005",
+      "inci_name": "Panthenol",
+      "common_name": "Provitamin B5",
+      "function": "Skin conditioning",
+      "ingredient_group": "Key",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING006",
+      "inci_name": "Butyrospermum Parkii Butter",
+      "common_name": "Shea butter",
+      "function": "Emollient",
+      "ingredient_group": "Key",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING007",
+      "inci_name": "Squalane",
+      "common_name": "Squalane",
+      "function": "Emollient",
+      "ingredient_group": "Key",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING008",
+      "inci_name": "Salicylic Acid",
+      "common_name": "Salicylic acid",
+      "function": "Exfoliating agent",
+      "ingredient_group": "Key",
+      "source_id": "REF008",
+      "reference_status": "VERIFIED_SOURCE",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Exfoliation use and scoped 2% threshold checked; see REF009 Annex III 98(b)."
+    },
+    {
+      "ingredient_id": "ING009",
+      "inci_name": "Aqua",
+      "common_name": "Water",
+      "function": "Solvent",
+      "ingredient_group": "Supporting",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING010",
+      "inci_name": "Coco-Glucoside",
+      "common_name": "Coco-glucoside",
+      "function": "Surfactant",
+      "ingredient_group": "Supporting",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING011",
+      "inci_name": "Xanthan Gum",
+      "common_name": "Xanthan gum",
+      "function": "Viscosity controlling",
+      "ingredient_group": "Supporting",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING012",
+      "inci_name": "Phenoxyethanol",
+      "common_name": "Phenoxyethanol",
+      "function": "Preservative",
+      "ingredient_group": "Supporting",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING013",
+      "inci_name": "Ethylhexylglycerin",
+      "common_name": "Ethylhexylglycerin",
+      "function": "Skin conditioning",
+      "ingredient_group": "Supporting",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING014",
+      "inci_name": "Cetearyl Alcohol",
+      "common_name": "Cetearyl alcohol",
+      "function": "Emulsion stabilising",
+      "ingredient_group": "Supporting",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING015",
+      "inci_name": "Glyceryl Stearate",
+      "common_name": "Glyceryl stearate",
+      "function": "Emulsifying",
+      "ingredient_group": "Supporting",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING016",
+      "inci_name": "Citric Acid",
+      "common_name": "Citric acid",
+      "function": "pH adjusting",
+      "ingredient_group": "Supporting",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING017",
+      "inci_name": "Propanediol",
+      "common_name": "Propanediol",
+      "function": "Solvent / humectant",
+      "ingredient_group": "Supporting",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    },
+    {
+      "ingredient_id": "ING018",
+      "inci_name": "Sodium Hydroxide",
+      "common_name": "Sodium hydroxide",
+      "function": "pH adjusting",
+      "ingredient_group": "Supporting",
+      "source_id": "REF005",
+      "reference_status": "PENDING_VERIFICATION",
+      "gb_compliance_status": "NOT_ASSESSED",
+      "notes": "Name/function candidate; verify individual entry and applicable GB restrictions."
+    }
+  ],
+  "productIngredients": [
+    {
+      "product_id": "MG001",
+      "ingredient_id": "ING001",
+      "concentration_pct_ww": 0.5,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG001",
+      "ingredient_id": "ING002",
+      "concentration_pct_ww": 1,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG001",
+      "ingredient_id": "ING003",
+      "concentration_pct_ww": 3,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG001",
+      "ingredient_id": "ING010",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG001",
+      "ingredient_id": "ING009",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG001",
+      "ingredient_id": "ING011",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG001",
+      "ingredient_id": "ING012",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG001",
+      "ingredient_id": "ING013",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG001",
+      "ingredient_id": "ING016",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG002",
+      "ingredient_id": "ING001",
+      "concentration_pct_ww": 0.5,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG002",
+      "ingredient_id": "ING004",
+      "concentration_pct_ww": 0.2,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG002",
+      "ingredient_id": "ING005",
+      "concentration_pct_ww": 1,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG002",
+      "ingredient_id": "ING003",
+      "concentration_pct_ww": 3,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG002",
+      "ingredient_id": "ING009",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG002",
+      "ingredient_id": "ING011",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG002",
+      "ingredient_id": "ING012",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG002",
+      "ingredient_id": "ING013",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG002",
+      "ingredient_id": "ING017",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG002",
+      "ingredient_id": "ING016",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING002",
+      "concentration_pct_ww": 1,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING006",
+      "concentration_pct_ww": 5,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING003",
+      "concentration_pct_ww": 4,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING007",
+      "concentration_pct_ww": 3,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING009",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING014",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING015",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING011",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING012",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING013",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG003",
+      "ingredient_id": "ING016",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG004",
+      "ingredient_id": "ING001",
+      "concentration_pct_ww": 0.5,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG004",
+      "ingredient_id": "ING008",
+      "concentration_pct_ww": 1,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG004",
+      "ingredient_id": "ING005",
+      "concentration_pct_ww": 1,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG004",
+      "ingredient_id": "ING003",
+      "concentration_pct_ww": 3,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "SYNTHETIC_TEST_VALUE",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG004",
+      "ingredient_id": "ING009",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG004",
+      "ingredient_id": "ING017",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG004",
+      "ingredient_id": "ING011",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG004",
+      "ingredient_id": "ING012",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG004",
+      "ingredient_id": "ING013",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    },
+    {
+      "product_id": "MG004",
+      "ingredient_id": "ING018",
+      "concentration_pct_ww": null,
+      "ingredient_origin_country": null,
+      "data_status": "FICTIONAL_DEMO",
+      "concentration_status": "UNKNOWN",
+      "notes": "Illustrative partial list only; not a formula or a label-ready ingredient order."
+    }
+  ]
+}

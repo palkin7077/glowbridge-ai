@@ -168,11 +168,11 @@ function renderPartners(){
   const srcLinks=[];
   if(url)srcLinks.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(r.source_url)}</a>`);
   extraUrls.forEach((u,i)=>srcLinks.push(`<a href="${esc(u)}" target="_blank" rel="noopener">Additional source${extraUrls.length>1?' '+(i+1):''}</a>`));
-  const warn=r.data_status==='PENDING_VERIFICATION'?'<div class="dr-warn">Unverified details: confirm fees, margins, minimum orders and contact route before relying on this partner record.</div>':r.data_status==='NOT_COLLECTED'?'<div class="dr-warn">Placeholder row: named partner details have not been collected yet.</div>':'';
+  const warn=r.data_status==='PENDING_VERIFICATION'?'<div class="dr-warn">Unverified details: confirm terms, fees and contact route before relying on this partner record.</div>':r.data_status==='NOT_COLLECTED'?'<div class="dr-warn">Placeholder row: named partner details have not been collected yet.</div>':'';
   return `<div class="card">
-   <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap">
-    <div><h3 style="margin:0">${esc(r.name)}</h3><span class="tag">${esc(TYPE_LBL[r.type]||r.type)}</span></div>
-    <div style="text-align:right;max-width:55%">
+   <div class="dr-head">
+    <div class="dr-title"><h3 style="margin:0">${esc(r.name)}</h3><span class="tag">${esc(TYPE_LBL[r.type]||r.type)}</span></div>
+    <div class="dr-status">
      ${badge(r.data_status)}
      ${r.status_note?`<p class="small mute" style="margin:4px 0 0">${esc(r.status_note)}</p>`:''}
     </div>
@@ -208,6 +208,7 @@ $('#drCards').addEventListener('click',async e=>{
 ${GUARD}
 Additional outreach rules:
 - Use ONLY the product, marketing reference, compliance test status and partner data below. Never invent contacts, wholesale margins, minimum orders, certifications or trade eligibility. Use [to confirm] for missing commercial details.
+- Do not state that GB compliance items (CPSR, SCPN, UK RP, labelling) or margin checks are requirements of this partner unless explicitly stated in typical_requirements below.
 - Stay strictly within the Marketing Reference proposed message and avoid every claim listed under claims to avoid.
 - Never claim regulatory approval, safety or compliance.
 - If the product is MG004 (or has compliance test cases listed below), NEVER say the product is compliant or safe; refer only to the compliance test status in the data (e.g. a 1% salicylic acid synthetic baseline screened within the scoped 2% w/w limit in test case TC001, with full safety assessment and regulatory compliance unassessed).
