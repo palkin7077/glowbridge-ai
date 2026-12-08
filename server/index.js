@@ -60,8 +60,19 @@ if (isProd) {
 } else {
   const { createServer } = await import('vite');
   const vite = await createServer({
-    server: { middlewareMode: true, hmr: false },
+    server: { middlewareMode: true, hmr: false, ws: false },
     appType: 'spa',
+    plugins: [
+      {
+        name: 'disable-vite-client-ws',
+        enforce: 'post',
+        transform(code, id) {
+          if (id.endsWith('/vite/dist/client/client.mjs') || id.endsWith('\\vite\\dist\\client\\client.mjs')) {
+            return code.replace('transport.connect(createHMRHandler(handleMessage));', '/* HMR disabled */');
+          }
+        },
+      },
+    ],
   });
   app.use(vite.middlewares);
 }
